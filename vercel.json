@@ -1,21 +1,22 @@
 {
-    "cleanUrls": true,
-    "redirects": [
-    {
-      "source": "/aura-team",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/aura-team.html",
-      "destination": "/",
-      "permanent": false
-    }
-  ],
-    "rewrites": [
-    {
-      "source": "/login",
-      "destination": "https://aura-birthing.vercel.app/login"
-    }
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/login", "destination": "https://aura-birthing.vercel.app/login", "permanent": false },
+    { "source": "/mom", "destination": "https://aura-birthing.vercel.app/login", "permanent": false },
+    { "source": "/prenatal-yoga-and-fitness(\\.html)?", "destination": "/prenatal", "permanent": true },
+    { "source": "/postnatal-yoga-and-fitness(\\.html)?", "destination": "/postnatal", "permanent": true },
+    { "source": "/postpartum-depression-care(\\.html)?", "destination": "/postnatal", "permanent": true },
+    { "source": "/labor-management-workshop(\\.html)?", "destination": "/labor", "permanent": true },
+    { "source": "/newborn-care(\\.html)?", "destination": "/newborn", "permanent": true },
+    { "source": "/breast-feeding-workshop(\\.html)?", "destination": "/lactation", "permanent": true },
+    { "source": "/lactationcounseling(\\.html)?", "destination": "/lactation", "permanent": true },
+    { "source": "/birth-stories(\\.html)?", "destination": "/stories", "permanent": true },
+    { "source": "/testimonials(\\.html)?", "destination": "/stories", "permanent": true },
+    { "source": "/wall-of-fame(\\.html)?", "destination": "/milestones", "permanent": true },
+    { "source": "/get-to-know-aura(\\.html)?", "destination": "/our-story", "permanent": true },
+    { "source": "/privacy-policy(\\.html)?", "destination": "/privacy", "permanent": true },
+    { "source": "/cancellation(\\.html)?", "destination": "/refunds", "permanent": true },
+    { "source": "/(get-certified|join-our-team|support-aura|nutrition-and-diet-consultation|prenatal_postnatalnutrition)(\\.html)?", "destination": "/contact", "permanent": true },
+    { "source": "/(aura-team|regular-yoga-and-fitness|pediatricdentalcare|coming-soon|comingsoon|search)(\\.html)?", "destination": "/", "permanent": true }
   ]
 }
