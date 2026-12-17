@@ -17,6 +17,7 @@
     { "source": "/privacy-policy(\\.html)?", "destination": "/privacy", "permanent": true },
     { "source": "/cancellation(\\.html)?", "destination": "/refunds", "permanent": true },
     { "source": "/(get-certified|join-our-team|support-aura|nutrition-and-diet-consultation|prenatal_postnatalnutrition)(\\.html)?", "destination": "/contact", "permanent": true },
+    { "source": "/(products|pregnancy-essentials|postpartum-essentials|wishlist|pr-preg-pillow|pr-cervical|pr-contour|pr-donut|pr-coccyx|pr-knee|pr-lumbar)(\\.html)?", "destination": "/", "permanent": false },
     { "source": "/(aura-team|regular-yoga-and-fitness|pediatricdentalcare|coming-soon|comingsoon|search)(\\.html)?", "destination": "/", "permanent": true }
   ]
 }

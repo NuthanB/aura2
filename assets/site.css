@@ -1211,7 +1211,7 @@ section{padding:clamp(24px,2.8vw,40px) 0}
 .s3s{display:none!important}
 /* cross-sell link cards */
 .xsl{background:none!important}
-.xsr{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;max-width:1040px!important;margin:0 auto!important}
+.xsr{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important;gap:18px!important;max-width:1040px!important;margin:0 auto!important}
 .xlc{position:relative;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #f0e1ec;border-radius:20px;padding:18px 18px;text-decoration:none;color:inherit;box-shadow:0 10px 26px -22px rgba(101,40,101,.7);transition:transform .25s,box-shadow .25s,border-color .25s;overflow:hidden}
 .xlc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--p),var(--m),var(--o))}
 .xlc:hover{transform:translateY(-4px);box-shadow:0 20px 34px -24px rgba(101,40,101,.75);border-color:#e6cfe0}
