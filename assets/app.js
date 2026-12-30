@@ -661,6 +661,83 @@ const _ai10=applyImgs;applyImgs=function(){_ai10();try{vCtl()}catch(_){}};
 /* v5.3 Aura Community strip */
 const ACL="https://wa.me/919986702572?text="+encodeURIComponent("Hi Aura, I would like to join the Aura Community on WhatsApp.");/* TODO: swap for the WhatsApp community invite link */
 (function(){const a=document.getElementById("acs");if(!a)return;a.href=ACL;const one=["<em>💜</em> <b>Aura Community</b> is now on WhatsApp <em>🦋</em>","<em>🤰</em> For the Moms &amp; Moms-to-bee <em>🐝</em> | Your new favourite safe space <em>💜</em>","<em>💬</em> Tap here to join the Aura Community <em>✨</em>"].map(t=>`<span>${t}</span>`).join("");a.querySelector(".mqt").innerHTML=one+one+one+one})();
+/* v6.3 mobile page layouts (phones only; desktop untouched) */
+const MOBQ=matchMedia("(max-width:760px)");
+const NEWEST=["saiusha","rashibha","mary","gayathri","alka","sharmila","ashwini","chaitra","gayathrij","shruthis","laveena","anchal","reena","glady","jyoti","madeline","nisha","pavithra","rohini","shenelle","shruthi","vani","yamini","lavanya"];
+function mSec(cls,nodes){const s=document.createElement("section");s.className="msec "+cls;const w=document.createElement("div");w.className="wrap";nodes.filter(Boolean).forEach(n=>w.appendChild(n));s.appendChild(w);return s}
+function mHead(sec,t){return [...sec.querySelectorAll("section")].find(x=>{const h=x.querySelector("h2");return h&&h.textContent.trim().startsWith(t)})}
+function mFaqBtn(f){if(!f)return null;const w=document.createElement("div");const b=document.createElement("div");b.className="mfqb";b.innerHTML='<button type="button">Questions Moms ask</button>';const box=document.createElement("div");box.className="mfq";box.appendChild(f);b.querySelector("button").onclick=()=>{const o=box.classList.toggle("op");b.classList.toggle("op",o)};w.appendChild(b);w.appendChild(box);return w}
+function mobLayout(){if(!MOBQ.matches)return;const id=CUR;const app=$("#app");if(!app)return;
+ const root=app.querySelector(":scope>.pg")||app;const mk=app.firstElementChild;if(!mk||mk.dataset.mob)return;mk.dataset.mob=1;
+ const hide=e=>e&&e.classList.add("mhide");const after=(ref,n)=>{if(ref&&n)ref.after(n);return n};
+ if(id=="home"){hide(app.querySelector(":scope>section.alt"));hide(app.querySelector(":scope>section.teaser"));app.querySelectorAll(".dyk3").forEach(hide)}
+ const progs=["prenatal","postnatal"],works=["labor","newborn"],cons=["childbirth","breech","lactation"];
+ if(progs.includes(id)||works.includes(id)||cons.includes(id)){
+  hide(root.querySelector(":scope>section.prw"));hide(root.querySelector(":scope>section.xsl"));hide(root.querySelector(":scope>section.mlv"));
+  const pin=root.querySelector(":scope>section.pintro");if(!pin)return;
+  const cta=pin.querySelector(".cta"),imst=pin.querySelector(".imst"),glc=pin.querySelector(".glc"),faqb=pin.querySelector(".faqb"),info2=pin.querySelector(".info2");
+  const ses=root.querySelector(":scope>section.ses"),s3=root.querySelector(":scope>section.s3");if(s3){s3.classList.add("mstat");s3.querySelectorAll(".s3r").forEach(r=>{if(r.querySelectorAll(".s3c").length==3)r.classList.add("m3")})}const _u=0,exa=root.querySelector(":scope>section.exa"),mlv=root.querySelector(":scope>section.mlv"),tst=mHead(root,"In their own words");
+  if(progs.includes(id)){
+   const sCta=mSec("mcta",[cta]),sVid=mSec("mvid",[imst,glc,mFaqBtn(faqb)]);
+   let r=after(pin,ses);r=after(r,sCta);r=after(r,sVid);
+   const need=root.querySelector(":scope>section.dpn")||root.querySelector(":scope>section.rcs");r=after(r,need);r=after(r,exa);r=after(r,s3);after(r,tst)}
+  else if(works.includes(id)){
+   if(s3)s3.classList.add("mstat");
+   hide(cta);const sVid=mSec("mvid",[imst]),sInf=mSec("minf",[info2,glc,mFaqBtn(faqb)]);
+   let r=after(pin,s3);r=after(r,sVid);r=after(r,sInf);r=after(r,ses);r=after(r,exa);after(r,tst)}
+  else{
+   const gal=root.querySelector(":scope>section.cgal");const sG=mSec("mcons",[glc,cta]);
+   let r=pin;if(s3)r=after(r,s3);r=after(r,sG);if(gal&&id!="lactation")after(r,gal);if(gal&&id=="lactation")hide(gal)}
+  pin.querySelectorAll(".fcol").forEach(f=>{if(!f.querySelector("details,.glc,.info2"))hide(f)})}
+ if(id=="stories"){const fp=root.querySelector(".sfeat>.ph");if(fp)fp.classList.add("mpj");root.querySelectorAll(".stb .tx h1").forEach(h=>h.textContent="Aura Moms’ Birth Stories");const rl=$("#srl");if(rl){const cards=[...rl.children];const rank=c=>{const m=(c.getAttribute("href")||"").match(/story-(.+)/);const i=m?NEWEST.indexOf(m[1]):-1;return i<0?999:i};cards.sort((a,b)=>rank(a)-rank(b)).forEach(c=>rl.appendChild(c))}}
+ if(id=="why-aura"&&!root.querySelector(".mwr")){const R=[["Prenatal Fitness","Caroline","Anitha made me feel comfortable from day one. She gently helped me step out of my shell, and before I knew it, I was actually looking forward to every session. Thank you, Anitha, for your infectious energy and dedication."],["Labor & Birth Prep Workshop","Ranjitha","Shree and Anitha guided us throughout, and the workshop’s content was informative. Shree helped us overcome questions, myths and anxieties about natural birth. I got more confidence about natural birth and the whole process."],["Lactation","Shaista Kauser","As a first-time mother you have so many doubts about what is right or wrong. Attending the breastfeeding workshop by Shree was definitely worth it. I am more confident, educated and well prepared for my breastfeeding journey."],["Postnatal Fitness","Jyoti","After delivery, I joined Aura’s postnatal fitness program. I especially appreciate Brunda’s personalised approach. Despite the sessions being online, she closely observes every participant, corrects posture and modifies exercises to individual needs and pain points."]];
+  const sec=document.createElement("section");sec.className="mwr";sec.innerHTML=`<div class="wrap">${hd("Real Moms, real words","What Moms say about Aura")}${rail(R.map(r=>[r[1],r[2],"","in"]),"mwrl")}</div>`;
+  sec.querySelectorAll(".q").forEach((q,i)=>{const t=document.createElement("span");t.className="ptag";t.textContent=R[i][0];q.prepend(t)});
+  const secs=root.querySelectorAll(":scope>section");(secs[1]||secs[0]).after(sec)}
+ if(id=="our-story"){root.querySelectorAll(".sr .grp").forEach(g=>{const t=g.textContent;const u=/IIM|Business Growth/.test(t)?"/assets/media/9e6e1868c0c9.png":/Decathlon|DeTalks/.test(t)?"/assets/media/75b262f1dccd.png":"";if(u&&!g.querySelector(".mlogo")){const im=document.createElement("img");im.className="mlogo";im.src=u;im.alt=/IIM|Business/.test(t)?"IIMB logo":"Decathlon logo";im.loading="lazy";g.prepend(im)}});const w2=root.querySelector(".why2");if(w2)w2.classList.add("mwhy2")}
+ if(id=="milestones"){const b=root.querySelector(".dban");if(b)b.classList.add("mban");
+  const mis=root.querySelectorAll(".mtl>.mi");[[1,"/assets/media/9e6e1868c0c9.png","IIMB"],[2,"/assets/media/75b262f1dccd.png","Decathlon"]].forEach(([i,u,a])=>{const c=mis[i]&&mis[i].querySelector(".mc");if(c&&!c.querySelector(".mlogo")){const im=document.createElement("img");im.className="mlogo";im.src=u;im.alt=a+" logo";im.loading="lazy";c.prepend(im)}});
+  const g=root.querySelector(".mgg");if(g&&!g.querySelector(".mcg")){["/assets/media/7c20731a5c4c.jpg","/assets/media/12d9cc89ef2e.jpg","/assets/media/60a018a1e5ed.jpg","/assets/media/558fa0c01a36.jpg"].forEach((u,i)=>{const im=document.createElement("img");im.className="mcg";im.src=u;im.alt="The Aura community together";im.loading="lazy";g.insertBefore(im,g.children[i*2+1]||null)});g.querySelectorAll(".ph:not(.has)").forEach(hide)}
+  const nx=root.querySelector(".mnext");if(nx&&!nx.dataset.m){nx.dataset.m=1;const q=nx.querySelector(".pq");if(q)q.textContent="The next milestone could be your birth story. Be a part of the Aura Community.";const a=nx.querySelector("a.btn");if(a){a.href=ACL;a.target="_blank";a.rel="noopener";a.classList.add("wan");a.innerHTML="<svg class=\"wai\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#25D366\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z\"/><path fill=\"#fff\" d=\"M8.6 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.5.9 1.4 1.8 2.4 2.3.3.2.5.1.6 0l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.4.1.2 0 1.1-.4 1.6-.4.5-1.3.9-2.1.9-1.7-.1-3.6-1-5-2.4-1.3-1.3-2.2-3-2.3-4.4 0-.9.4-1.6.7-2.3z\"/></svg>Join us on WhatsApp"}}}
+ if(id=="guides"){const k=root.querySelector(".gban .dbk");if(k)k.textContent="AURA · RESOURCES";const h=root.querySelector(".gban h1");if(h)h.innerHTML="<em>Birth guides</em><span>&amp; checklists</span>";
+  root.querySelectorAll(".gtop").forEach(t=>t.textContent=t.textContent.replace(/FREE\s*/i,""));
+  root.querySelectorAll(".gmk").forEach(m=>{if(!m.querySelector(".mlg")){const i=document.createElement("span");i.className="mlg";i.innerHTML=logo(30);m.prepend(i)}});
+  const g=root.querySelector(".gd6");if(g&&!g.nextElementSibling?.classList.contains("mswipe")){const t=document.createElement("span");t.className="mswipe";t.textContent="Swipe for more →";g.after(t)}}
+}
+function mobNav(){if(!MOBQ.matches)return;$$('#ft a[href$="guides"]').forEach(a=>{if(/free/i.test(a.textContent))a.textContent="Birth Guides"});$$('#mm a[href$="guides"], #nv a[href$="guides"]').forEach(a=>{if(/free/i.test(a.textContent))a.textContent="Birth Guides & Checklists"})}
+addEventListener("hashchange",()=>setTimeout(()=>{try{mobLayout();mobNav()}catch(e){console.warn(e)}},60));
+try{new MutationObserver(()=>{try{mobLayout();mobNav()}catch(e){}}).observe($("#app"),{childList:true})}catch(_){}
+setTimeout(()=>{try{mobLayout();mobNav()}catch(e){}},250);
+try{MOBQ.addEventListener("change",()=>{try{mobLayout();mobNav()}catch(e){}})}catch(_){}
+/* v6.7 mobile round 3 */
+function mRound3(){if(!MOBQ.matches)return;const id=CUR;const app=$("#app");if(!app)return;const mk=app.firstElementChild;if(!mk||mk.dataset.m3)return;mk.dataset.m3=1;const root=app.querySelector(":scope>.pg")||app;
+ // running strip: plain dots between every line
+ const st=$("#acs .mqt");if(st&&!st.dataset.m3){st.dataset.m3=1;[...st.querySelectorAll("span")].forEach(sp=>{if(sp.innerHTML.includes(" | ")){const parts=sp.innerHTML.split(" | ");sp.innerHTML=parts[0];parts.slice(1).forEach(t=>{const n=document.createElement("span");n.innerHTML=t;sp.after(n)})}})}
+ // rails: start from the first review when they come into view
+ const io=window.__mio||(window.__mio=new IntersectionObserver(es=>es.forEach(e=>{const r=e.target;if(e.isIntersecting&&!r._vis){r.scrollLeft=0}r._vis=e.isIntersecting}),{threshold:.25}));
+ $$(".rail,.prail,.arail").forEach(r=>{r.scrollLeft=0;io.observe(r)});
+ // justified paragraphs
+ $$("#app section p").forEach(p=>{if(p.textContent.trim().length>110&&/^(left|start)$/.test(getComputedStyle(p).textAlign)&&!p.closest(".q,.cst3,.dban,.pcar,.sfeat .pq"))p.classList.add("mjus")});
+ if(id=="home"){const used=new Set();Object.values(PG).concat(Object.values(CN)).forEach(x=>(x.tm||[]).forEach(r=>used.add(String(r[0]).replace(/^Aura(mom|dad) /,"").trim())));const qs=[...document.querySelectorAll("#hrail .q")];const dup=qs.filter(q=>used.has((q.querySelector(".nm")||{}).textContent));if(qs.length-dup.length>=3)dup.forEach(q=>q.remove())}
+ if(id=="postnatal"){const rc=root.querySelector(".rcs .rc2");if(rc&&!rc.classList.contains("mtb")){const xs=[...rc.querySelectorAll(":scope>.rx")];if(xs.length==2){rc.classList.add("mtb");xs[0].classList.add("on");const t=document.createElement("div");t.className="mtabs";t.setAttribute("role","tablist");t.innerHTML='<button type="button" class="on" role="tab">After a vaginal birth</button><button type="button" role="tab">After a C-section</button>';const bs=[...t.children];bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((x,j)=>x.classList.toggle("on",i==j));xs.forEach((x,j)=>x.classList.toggle("on",i==j))});rc.before(t)}}}
+ if(id=="childbirth"||id=="breech"){const g=root.querySelector("section.cgal .rc");if(g&&!root.querySelector(".mgal1")){const ed=document.body.classList.contains("ed");const phs=[...g.querySelectorAll(".ph")].filter(p=>ed||p.classList.contains("has"));if(phs.length){const row=document.createElement("div");row.className="mgal1";phs.forEach(p=>row.appendChild(p));g.replaceWith(row)}}}
+ if(id=="lactation"){root.querySelectorAll(".pcar .tx .tag").forEach(t=>t.textContent="Online Consultation")}
+ if(id=="founder"){const f=root.querySelector(".ph");if(f)f.classList.add("mfp")}
+ if(id=="milestones"){setTimeout(()=>{const g=root.querySelector(".mgg");if(!g)return;const v=[...g.children].filter(c=>getComputedStyle(c).display!="none");v.forEach(c=>c.classList.remove("mlast"));if(v.length>1&&(v.length-1)%2==1)v[v.length-1].classList.add("mlast")},400)}
+ if(id=="milestones"){root.querySelectorAll(".mtl>.mi").forEach(mi=>{const bk=mi.querySelector(".mbk"),mc=mi.querySelector(".mc");if(!bk||!mc||mc.querySelector(".mstrip"))return;const row=document.createElement("div");row.className="mstrip";const ed=document.body.classList.contains("ed");bk.querySelectorAll(".lf>.ph,.lf>.ytp,.lf>a").forEach(x=>{if(x.classList.contains("ph")&&!ed&&!x.classList.contains("has"))return;row.appendChild(x)});if(row.children.length)mc.appendChild(row)})}
+}
+addEventListener("hashchange",()=>setTimeout(()=>{try{mRound3()}catch(e){console.warn(e)}},90));
+try{new MutationObserver(()=>{try{mRound3()}catch(e){}}).observe($("#app"),{childList:true})}catch(_){}
+setTimeout(()=>{try{mRound3()}catch(e){}},320);
+/* v8.2 community gallery: every photo, tidy grid, no holes (phones only) */
+function mGal(){if(!MOBQ.matches)return;const g=document.querySelector("#app .mgg");if(!g)return;const ed=document.body.classList.contains("ed");
+ if(!g.querySelector(".mcg")){["/assets/media/7c20731a5c4c.jpg","/assets/media/12d9cc89ef2e.jpg","/assets/media/60a018a1e5ed.jpg","/assets/media/558fa0c01a36.jpg"].forEach((u,i)=>{const im=document.createElement("img");im.className="mcg";im.src=u;im.alt="The Aura community together";im.loading="lazy";g.insertBefore(im,g.children[i*2+1]||null)})}
+ const all=[...g.children];all.forEach(c=>{c.classList.remove("g-big","g-w2","g-w3","mlast");c.style.removeProperty("grid-column");c.style.removeProperty("aspect-ratio");if(c.classList.contains("ph")){const on=c.classList.contains("has")||ed;if(on)c.classList.remove("mhide");c.style.display=on?"":"none"}});
+ const wd=g.querySelector('[data-ik="ms|comm|1"]');if(wd&&wd.style.display!=="none"&&g.lastElementChild!==wd)g.appendChild(wd);
+ const vis=[...g.children].filter(c=>c.style.display!=="none");g.classList.add("mg2");if(!vis.length)return;
+ const ph=window.matchMedia("(max-width:760px)").matches,cols=ph?2:4;vis[0].classList.add("g-big");
+ const used=(ph?2:4)+(vis.length-1),r=used%cols;if(vis.length>1&&r){const last=vis[vis.length-1],k=cols-r+1;last.style.setProperty("grid-column","span "+k,"important");last.style.setProperty("aspect-ratio",k+" / 1","important")}}
+(function(){const run=()=>{try{mGal()}catch(e){}};addEventListener("hashchange",()=>setTimeout(run,60));setTimeout(run,300);setTimeout(run,1500);try{new MutationObserver(()=>setTimeout(run,30)).observe(document.getElementById("app"),{childList:true})}catch(e){};try{matchMedia("(max-width:760px)").addEventListener("change",run)}catch(e){};})();
 /* ---------- SHOP FLOW ---------- */
 function wishlist(){const ok=LOGW||MOM;return `<div class="shop"><section style="padding-top:40px"><div class="wrap sw"><h1 class="wlh">My Wishlist</h1>${!ok?`<div class="lgate">${bfs(56)}<div><h3>Log in to see your wishlist</h3><p>${WISH.length?`You have ${WISH.length} saved ${WISH.length>1?"Essentials":"Essential"} waiting. `:""}Just your mobile number and a one-time code, and your wishlist is yours on any device.</p><button class="btn" data-a="otpgo" data-v="wish">Log in with mobile number</button></div></div>`:WISH.length?`<div class="pgrid">${WISH.filter(k=>PR[k]).map(k=>pcard(k)).join("")}</div>`:`<p>Nothing saved yet. Tap the heart on any product to keep it here.</p><a class="btn" href="#products">Browse Essentials</a>`}</div></section></div>`}
 const itemP=c=>c.k=="pr-gift"?c.p:PR[c.k].p, itemT=c=>c.k=="pr-gift"?"Aura Gift Card":PR[c.k].t;
@@ -726,7 +803,7 @@ function route(){TM.forEach(clearInterval);TM=[];let id=pageId();if(!P[id])id="h
  const ps=$("#psort");if(ps)ps.onchange=fillGrid;bindP();
  if("IntersectionObserver" in window&&matchMedia("(hover:none)").matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("play");io.unobserve(e.target)}}),{threshold:.6});$$(".gani").forEach(g=>io.observe(g))}
  const fi=$("#fqi");if(fi)fi.oninput=()=>{const q=fi.value.toLowerCase().trim();let any=0;$$(".fqd").forEach(d=>{const ok=!q||d.textContent.toLowerCase().includes(q);d.hidden=!ok;if(ok)any=1;if(q&&ok)d.open=true});$$(".fqg").forEach(g=>g.hidden=![...g.querySelectorAll(".fqd")].some(d=>!d.hidden));$("#fqnone").hidden=!!any};
- $$(".rail,.prail,.arail").forEach(el=>{if(rm)return;let hv=0;el.addEventListener("mouseenter",()=>hv=1);el.addEventListener("mouseleave",()=>hv=0);el.addEventListener("touchstart",()=>{hv=1;setTimeout(()=>hv=0,6000)},{passive:true});TM.push(setInterval(()=>{if(hv||document.hidden||el.scrollWidth<=el.clientWidth+4)return;const c=el.firstElementChild,st=c?c.getBoundingClientRect().width+20:300;if(el.scrollLeft+el.clientWidth>=el.scrollWidth-6)el.scrollTo({left:0,behavior:"smooth"});else el.scrollBy({left:st,behavior:"smooth"})},4500))});
+ $$(".rail,.prail,.arail").forEach(el=>{if(rm)return;let hv=0;el.addEventListener("mouseenter",()=>hv=1);el.addEventListener("mouseleave",()=>hv=0);el.addEventListener("touchstart",()=>{hv=1;setTimeout(()=>hv=0,6000)},{passive:true});TM.push(setInterval(()=>{if(hv||document.hidden||el.scrollWidth<=el.clientWidth+4||(MOBQ.matches&&!el._vis))return;const c=el.firstElementChild,st=c?c.getBoundingClientRect().width+20:300;if(el.scrollLeft+el.clientWidth>=el.scrollWidth-6)el.scrollTo({left:0,behavior:"smooth"});else el.scrollBy({left:st,behavior:"smooth"})},4500))});
  $$(".c3d").forEach(c=>{if(rm)return;c.onmousemove=e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`perspective(1000px) rotateY(${x*10}deg) rotateX(${-y*8}deg) translateY(-4px)`};c.onmouseleave=()=>{c.style.transform=""}});
  const fq=$("#ft .fq p");if(fq)fq.textContent=quoteFor(id);
  forms()}
