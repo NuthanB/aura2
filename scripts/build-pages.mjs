@@ -72,8 +72,8 @@ ${NOINDEX.has(k) ? '<meta name="robots" content="noindex">' : `<link rel="canoni
 <meta property="og:title" content="${t}">
 <meta property="og:description" content="${d}">
 <meta property="og:url" content="${url(k)}">
-<meta property="og:image" content="${image(k)}">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${SITE}/assets/media/3b693cd04595.jpg">
+<meta name="twitter:card" content="summary">
 <script type="application/ld+json">${schema(k)}</script>
 ${k === "home" || PG[k] || CN[k] ? `<link rel="preload" as="image" href="${image(k).slice(SITE.length)}" fetchpriority="high">\n` : ""}`;
 };
