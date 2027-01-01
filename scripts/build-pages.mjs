@@ -44,10 +44,12 @@ const clean = (html) => html
   .replace(/<button class="upl[^>]*>[\s\S]*?<\/button>/g, "")
   .replace(/href="#([\w-]+)"/g, (m, h) => (h === "login" || h === "mom" ? `href="${APP}"` : P[h] ? `href="${h === "home" ? "/" : "/" + h}"` : m));
 
+const CITY = { "@type": "City", name: "Bengaluru", alternateName: "Bangalore" };
 const ORG = {
   "@type": "ExerciseGym", "@id": SITE + "/#business", name: "Aura Birthing Partner", url: SITE + "/", telephone: TEL, email: MAIL,
   description: SEO.home[1], image: image("home"),
   address: { "@type": "PostalAddress", streetAddress: "3rd Floor, 320, 7th Main Rd, HRBR Layout 1st Block, Kalyan Nagar", addressLocality: "Bengaluru", addressRegion: "Karnataka", postalCode: "560043", addressCountry: "IN" },
+  areaServed: CITY,
   hasMap: "https://www.google.com/maps/search/?api=1&query=" + MAPQ,
   openingHoursSpecification: [
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "19:30" },
@@ -57,7 +59,7 @@ const ORG = {
 const schema = (k) => {
   const g = [ORG];
   if (k !== "home") g.push({ "@type": "BreadcrumbList", itemListElement: [["Home", "home"], [P[k].t, k]].map(([name, id], i) => ({ "@type": "ListItem", position: i + 1, name, item: url(id) })) });
-  if (PG[k] || CN[k] || k === "online-prenatal-yoga") g.push({ "@type": "Service", name: P[k].t, description: desc(k), url: url(k), areaServed: "Bengaluru", provider: { "@id": ORG["@id"] } });
+  if (PG[k] || CN[k] || k === "online-prenatal-yoga") g.push({ "@type": "Service", name: P[k].t, description: desc(k), url: url(k), areaServed: CITY, provider: { "@id": ORG["@id"] } });
   if (k === "faq") g.push({ "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
   if (P[k].blog) g.push({ "@type": "BlogPosting", headline: P[k].t, description: desc(k), image: image(k), url: url(k), author: { "@id": ORG["@id"] }, publisher: { "@id": ORG["@id"] } });
   return JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c");
